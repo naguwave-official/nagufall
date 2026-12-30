@@ -128,6 +128,7 @@ canvas{display:block}
 #frs .ttl{color:#ffdf9a}#fSt{margin:0;min-height:22px;color:var(--butter);font-weight:700}.fl{display:grid;gap:8px}.fr{display:grid;grid-template-columns:52px 1fr auto;gap:10px;align-items:center;background:var(--bg);border-radius:12px;padding:8px 10px}.fr .ava{width:52px;height:52px}.fr b{display:block;overflow-wrap:anywhere}.fr span{display:block;font-size:13px;color:var(--dim)}.fr span.on{color:#8fe3b8;font-weight:700}.fr .bt{display:grid;gap:6px;justify-items:stretch}.fr .sub,.fr .go{min-height:44px;font-size:15px;padding:0 12px;box-shadow:none;border-radius:10px;white-space:nowrap}.fr .rm{background:none;color:var(--dim);font-weight:500}
 #inv2{position:absolute;left:10px;right:10px;top:calc(max(8px,env(safe-area-inset-top)) + 66px);z-index:11;background:#0b1210;border:2px solid var(--coral);border-radius:14px;padding:12px;display:grid;gap:10px;box-shadow:0 10px 30px #000a}#inv2[hidden]{display:none}#inv2 p{margin:0;font-weight:700}#inv2 .go{min-height:48px;font-size:19px}
 #mList div{display:flex;align-items:center;gap:10px}#mList div .ava{width:36px;height:36px}#mList div span{flex:1}#mList .sub{min-height:44px;padding:0 12px;font-size:14px}
+#deck #tagl#tagl{font-size:min(25px,6vw);white-space:nowrap}#pname>#pti{font-size:11.5px}
 #deck #tagl#tagl.lgn{font-size:min(20px,4.7vw);letter-spacing:0;white-space:nowrap}
 </style>
 <section id="title">
@@ -1100,7 +1101,7 @@ function drawScene(dt){if(S.ch==1)return drawScene2(dt);if(S.ch==2)return drawSc
   g.globalAlpha=1-ph;g.lineWidth=2;g.strokeStyle='#b83a52';g.beginPath();g.arc(cx,cy,R*(1.07+.28*ph),0,TAU);g.stroke();g.globalAlpha=1;
   // 拍に合わせて動く線（円のまわりの音の波）
   g.strokeStyle='#22332e';g.lineWidth=2;for(let i=0;i<72;i++){const a=i*TAU/72-Math.PI/2,v=ok()&&(tp.on||BG.a&&!BG.a.paused)?bins[i%24]/255:0,l=4+(v*.7+b*.35)*22*(.5+.5*Math.sin(i*2.7+n*1.9)),r=R*1.12;g.beginPath();g.moveTo(cx+Math.cos(a)*r,cy+Math.sin(a)*r);g.lineTo(cx+Math.cos(a)*(r+l),cy+Math.sin(a)*(r+l));g.stroke()}
-  const hh=HHh(H);g.fillStyle='#22332e33';g.beginPath();g.ellipse(cx,HF(H),hh*.17,hh*.018,0,0,TAU);g.fill();drawHero(g,iT,0,'idle',n,ph,T,1,cx,HF(H),hh,D)}
+  const hh=HHh(H)*.87,fy=HF(H)-HHh(H)*.093;g.fillStyle='#22332e33';g.beginPath();g.ellipse(cx,HF(H),hh*.17,hh*.018,0,0,TAU);g.fill();drawHero(g,iT,0,'idle',n,ph,T,1,cx,fy,hh,D)}
 
 /* ===== 入力 ===== */
 const keys={dir:0,t:0,soft:false,st:0,rotBuf:0},held=new Set;
