@@ -1268,7 +1268,7 @@ function drawGa(dt){GA.t+=Math.min(dt,.1);const w=$('ga').clientWidth,h=$('ga').
   const m=Math.min(w*.74,h*.39),my=h*.4;
   if(GA.st=='top'){rays2('#ffffff',.05,my);machine(g,cx,my,m,Math.sin(T*.9)*.12,.12)}
   if(GA.st=='fix')drawFix(g,w,h,Math.min(dt,.1));
-  if(GA.st=='pre'){const k1=s01((t-.12)/.3)+s01((t-.5)/.3),shk=t<.95?1:Math.max(0,1-(t-.95)*2),out=s01((t-GA.op+1.05)/.45);if(out<1)machine(g,cx,my+out*out*h*1.1,m,k1*Math.PI,shk);if(GA.max>2&&t>.95)rays2(CC[GA.max],.13*s01((t-.95)/.6),h*.44);
+  if(GA.st=='pre'){const k1=s01((t-.12)/.3)+s01((t-.5)/.3),shk=t<.95?1:Math.max(0,1-(t-.95)*2),out=s01((t-GA.op+1.05)/.45);if(out<1&&GA.max<4)machine(g,cx,my+out*out*h*1.1,m,k1*Math.PI,shk);if(GA.max>2&&t>.95)rays2(CC[GA.max],.13*s01((t-.95)/.6),h*.44);
     GA.res.forEach((x,k)=>{const c=GA.cp[k],t0=.95+k*(n>1?.1:0),a=t-t0;if(a<0)return;const col=CC[x.i.r],R0=m*.075,r1=n>1?Math.min(w*.105,h*.055):Math.min(w*.2,h*.12),gx=n>1?cx+(k%4-(k<8?1.5:.5))*w*.225:cx,gy=n>1?h*(.27+.155*(k/4|0)):h*.42,e=s01((a-.42)/.55),sx=cx+c.x*m,y0=my+m*.62,fl=my+m*.8,by2=a<.18?y0+(fl-y0)*(a/.18)**2:fl-Math.abs(Math.sin((a-.18)*11))*m*.13*Math.exp(-(a-.18)*5);
       const X=sx+(gx-sx)*e,Y=by2+(gy-by2)*e-Math.sin(e*Math.PI)*h*.05,r=R0+(r1-R0)*e,op0=GA.op+k*GA.gap,oa=clamp((t-op0)/.36,0,1),wob=t<op0&&e>=1?Math.sin(t*26)*.16*s01((t-op0+.6)/.5):0;
       if(a>.18&&!GA.ev['b'+k]){GA.ev['b'+k]=1;if(ok()){tone(620+rnd(160),.07,{f2:260,type:'triangle',v:.16});noise(.04,{f:2600,v:.16})}}
