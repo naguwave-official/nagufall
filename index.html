@@ -30,7 +30,7 @@ canvas{display:block}
 </style>
 </head>
 <body>
-<div id="app">
+<style>html,body{background:#101a17}#app{opacity:0}#app.rdy{opacity:1;transition:opacity .22s}#bt{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:16px;color:#dff0ea;font:800 26px/1 "Shippori Mincho B1","Hiragino Mincho ProN","Noto Serif JP",serif;letter-spacing:.12em;transition:opacity .2s;pointer-events:none}#bt i{width:120px;height:2px;background:linear-gradient(90deg,#cf5f7a 40%,#ffffff24 0) 0/250% 100%;animation:bt 1.1s linear infinite}@keyframes bt{from{background-position:100% 0}to{background-position:-66% 0}}#bt.of{opacity:0}</style><div id="bt" aria-hidden="true"><span>なぐふぉーる</span><i></i></div><script>window.nfRdy=function(){var a=document.getElementById("app"),b=document.getElementById("bt");if(a)a.classList.add("rdy");if(b){b.className="of";setTimeout(function(){b.remove()},300)}};addEventListener("load",function(){setTimeout(window.nfRdy,3000)})</script><div id="app">
 
 <!-- ===== タイトル / キャラクター選択 ===== -->
 <style>
@@ -2456,6 +2456,7 @@ function handDraw(g,x,y,z,a){g.save();g.translate(x,y);g.rotate(a);g.scale(z,z);
 {let q=null;const s=$('stage');s.addEventListener('pointerdown',e=>q=[e.clientX,e.clientY]);s.addEventListener('pointerup',e=>{if(!q||!Q.ch.includes(S.ch)||e.target.closest('button')||Math.hypot(e.clientX-q[0],e.clientY-q[1])>12||$('aqr'))return;const R=$('scene').getBoundingClientRect(),A=$('app').getBoundingClientRect(),x=e.clientX-R.left,y=e.clientY-R.top,hh=HHh(sh);if(Math.abs(x-sw/2)>hh*.2||y<HF(sh)-hh*1.02||y>HF(sh))return;lvTap(x,y,e.clientX-A.left,e.clientY-A.top)})}
 setInterval(()=>{if(LV5.up&&!$('title').hidden&&![...document.querySelectorAll('.veil')].some(v=>!v.hidden)){const u=LV5.up;LV5.up=null;lvUp(...u)}},1200);
 ACHV.push({...A1('LP','やめてって言われた','つつきすぎて、怒られる','poke',200),x:1},...CHARS.map((c,i)=>({id:'LV'+i,n:['ひびのとなりで','最後の一行','巻き戻さない日','許可された人','号令のいらない列','はんぶんこ','観察のおわり','消えなかったもの'][i],d:c.name+'と、いちばんなかよしになる',goal:5,val:()=>lvOf(i),r:1500,c:i})));
+requestAnimationFrame(()=>requestAnimationFrame(()=>window.nfRdy()));
 window.BEATFALL={BG,bgNext,WB,wFr,wSave,LV5,lvTap,lvOf,lvHead,hpNow:()=>{hpT=0},TW,twGo,twFloor,twCrack,twOpen,twDraw,msList,vsBad,biteMe,obsMe,lockMe,vsLock,qrOpen,obsStart,biteAt,bgOk,one,get chomp(){return chomp},get bt(){return G.bt},RM,ACK,achDraw,ACHX:()=>ACHV,RC,rcEnd,stSend,PU,pickC,gaBn,SV,svOpen,WL,wlSave,ACHV,lbChk,NT,ntDraw,coSkill,auto:l=>{pilot={L:LV[l],age:0,t:0,m:0}},CO,AH,achChk,coHp,OP,opGo,opEnd,FR,ICO:()=>ICO,frTick,say:t=>{news=t;tki=0;newsTick()},earn:(n,t)=>{Q.coin+=n;saveQ();num();news=t;tki=0;newsTick();SE.just()},VS,makeBot,LV,ITEMS,Q,GA,critRate,get shot(){return shot},drawHero,hero,ART,get G(){return G},S,get bpm(){return bpm},get T(){return T},tp,song,CHARS,get AC(){return AC}}; // 動作確認用
 }
 </script>
