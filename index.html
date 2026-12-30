@@ -1525,7 +1525,7 @@ $('wS').onclick=e=>{const b=e.target.closest('button');if(b)spd(+b.dataset.v)};$
 /* ===== ホーム画面 ===== */
 const TH=[['#40574f','#1a2622','#b83a52'],['#7c9f8f','#24403a','#cf5f7a'],['#75679a','#2c2440','#8069c4'],['#9a1e2b','#33080e','#d8394a'],['#697375','#14191a','#a07c2c'],['#6d5f86','#15101e','#d2528f']];
 const FX=[[257,172,215],[302,140,205],[402,150,215],[398,138,205],[400,116,218],[415,160,235]];
-const SKT=['下の5段を一瞬で割って、そのまま相手に飛ばす','すき間に花が咲いて埋まる。すき間が多いほど強い','直近10手を巻き戻して、点と攻撃をもう一回流す','7秒すべてを止めて、自分だけ動ける。最後に命令する','拍に合わせてタップ。ぴったりなら2段ずつ砕ける','いちばん高いところを、上から3口かじる。100個食べると満腹になり、次の技でまるかじり'];
+const SKT=['下の5段を一瞬で割って、そのまま相手に飛ばす','すき間に花が咲いて埋まる。すき間が多いほど強い','直近10手を巻き戻して、点と攻撃をもう一回流す','7秒すべてを止めて、自分だけ動ける。最後に命令する','拍に合わせてタップ。ぴったりなら2段ずつ砕ける','いちばん高いところを、上から3口かじる。100個（対戦は150個）食べると満腹になり、次の技でまるかじり'];
 let PF={l:0,p:0,w:0};try{const q=JSON.parse(localStorage.getItem('beatfall_prof')||'null');if(q)for(const k in PF)PF[k]=Math.max(0,q[k]|0)}catch(e){}
 const danOf=l=>1+Math.floor(Math.sqrt(l/6)),danAt=d=>Math.ceil((d-1)**2*6);
 function addProf(l,w){const a=danOf(PF.l);PF.l+=l;PF.p++;if(w)PF.w++;try{localStorage.setItem('beatfall_prof',JSON.stringify(PF))}catch(e){}const b=danOf(PF.l);if(b>a)news=b+'段に上がりました';home()}
@@ -1541,7 +1541,7 @@ $('coin').onclick=()=>shOpen('g');$('goWatch').onclick=()=>{audio();$('wbc').val
 $('pkV').onclick=()=>demo(1);$('pkG').onclick=()=>{audio();Q.ch=[S.ch];saveQ();SE.finale();vib([30,30,80]);flash('#fff',.6);news='ほかの4人は、ガチャの金のカプセルに入っています';tki=0;num();newsTick();layout();ui();setTimeout(()=>{home();lbChk()},900)};
 const profOpen=()=>{audio();$('pEd').hidden=true;$('pMs').textContent='';pFaces();ttFill();$('pnick').value=nick;const d=danOf(PF.l);$('pd').innerHTML=[['段',d+'段'],['次の段まで','あと'+(danAt(d+1)-PF.l)+'ライン'],['消したライン',PF.l.toLocaleString()],['遊んだ回数',PF.p+'回']].map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('');$('pRc').replaceChildren(el('h3','','最高記録'),...rcBox(RC));$('prof').hidden=false};
 $('rank').onclick=$('pname').onclick=profOpen;$('pX').onclick=()=>{$('nick').value=$('pnick').value;setNick();home();frPush();$('prof').hidden=true};
-$('hs').replaceChildren(...CHARS.map((c,i)=>{const l=document.createElement('li'),b=document.createElement('b');b.textContent=c.name;l.append(b,document.createElement('br'),SKT[i]);return l}));$('how').onclick=()=>{audio();$('help').hidden=false};$('hX').onclick=()=>$('help').hidden=true;
+$('hs').replaceChildren(...CHARS.map((c,i)=>{const l=document.createElement('li'),b=document.createElement('b');b.textContent=c.name;l.append(b);for(const t of i==5?['技「つまみ食い」：いちばん高いところを、上から3口かじります。会心なら大きく5口。対戦では、届きかけの攻撃もいっしょに食べて、相手に返します。','満腹：食べたブロックが100個（対戦では150個）たまると満腹。次の技が「まるかじり」になって、盤面をぜんぶ食べます。','くせ：10ライン消すごとに、横から勝手に1口つまみ食いします。','協力で敵のとき「いただきます」：横から牙が出て、盤面を2口かじります。食べた数に合わせて、硝子が少しなおります。']:[SKT[i]])l.append(document.createElement('br'),t);return l}));$('how').onclick=()=>{audio();$('help').hidden=false};$('hX').onclick=()=>$('help').hidden=true;
 homeUi();newsTick();
 /* ===== アイコンとフレンド =====
    サーバーには何も置かない。アイコンもフレンドの一覧も、この端末に保存する。
